@@ -1,10 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
       {/* Background orbs */}
@@ -39,7 +42,7 @@ export default function NotFound() {
           transition={{ delay: 0.15, duration: 0.6, ease: EXPO }}
           className="font-mono text-xs font-medium text-cyan-500/60 tracking-[0.2em] uppercase mb-6"
         >
-          Error 404
+          {t.notFound.label}
         </motion.p>
 
         {/* Big 404 */}
@@ -77,7 +80,7 @@ export default function NotFound() {
           transition={{ delay: 0.25, duration: 0.8, ease: EXPO }}
           className="text-2xl sm:text-3xl font-bold tracking-tight mb-3"
         >
-          Page not found
+          {t.notFound.title}
         </motion.h1>
 
         {/* Description */}
@@ -87,7 +90,7 @@ export default function NotFound() {
           transition={{ delay: 0.35, duration: 0.8, ease: EXPO }}
           className="t-body font-light text-base max-w-xs sm:max-w-sm mx-auto mb-10 leading-relaxed"
         >
-          This page doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
+          {t.notFound.description}
         </motion.p>
 
         {/* CTA */}
@@ -102,13 +105,13 @@ export default function NotFound() {
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-cyan-500 text-black text-sm font-bold hover:bg-cyan-400 hover:shadow-[0_0_28px_rgba(6,182,212,0.45)] transition-all duration-300"
           >
             <i className="fa-solid fa-arrow-left text-xs" />
-            Back to Home
+            {t.notFound.home}
           </Link>
           <Link
             href="/#projects"
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl glass-panel border t-border text-sm font-medium t-body hover:border-cyan-500/30 hover:text-cyan-400 transition-all duration-300"
           >
-            View Projects
+            {t.notFound.projects}
           </Link>
         </motion.div>
 

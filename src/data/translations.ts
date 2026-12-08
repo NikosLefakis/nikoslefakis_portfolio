@@ -99,6 +99,13 @@ export const translations = {
       connect: "Connect",
       rights: "All rights reserved.",
     },
+    notFound: {
+      label: "Error 404",
+      title: "Page not found",
+      description: "This page doesn't exist or has been moved. Let's get you back on track.",
+      home: "Back to Home",
+      projects: "View Projects",
+    },
   },
   el: {
     nav: {
@@ -197,6 +204,13 @@ export const translations = {
       navigation: "Πλοήγηση",
       connect: "Επικοινωνία",
       rights: "Με επιφύλαξη παντός δικαιώματος.",
+    },
+    notFound: {
+      label: "Σφάλμα 404",
+      title: "Η σελίδα δεν βρέθηκε",
+      description: "Αυτή η σελίδα δεν υπάρχει ή έχει μετακινηθεί. Ας σε πάμε πίσω.",
+      home: "Πίσω στην αρχική",
+      projects: "Δες τα projects",
     },
   },
 };

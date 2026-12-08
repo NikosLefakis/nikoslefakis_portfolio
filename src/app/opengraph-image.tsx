@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "Nikos Lefakis - Full Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -23,7 +22,7 @@ export default function Image() {
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
-        {/* Cyan orb top-left */}
+        {/* Blue orb top-left */}
         <div style={{
           position: "absolute", top: "-120px", left: "-80px",
           width: "580px", height: "580px", borderRadius: "50%",
@@ -42,16 +41,20 @@ export default function Image() {
           backgroundSize: "40px 40px",
         }} />
 
-        {/* NL logo box */}
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "center",
-          width: "60px", height: "60px", borderRadius: "13px",
-          background: "rgba(91,140,255,0.1)",
-          border: "1.5px solid rgba(91,140,255,0.35)",
-          marginBottom: "52px",
-        }}>
-          <span style={{ color: "#5b8cff", fontSize: "22px", fontWeight: "800", letterSpacing: "-0.5px" }}>NL</span>
-        </div>
+        {/* Logo mark (same as public/icon.svg) */}
+        <svg width="64" height="64" viewBox="0 0 64 64" style={{ marginBottom: "48px" }}>
+          <rect width="64" height="64" rx="18" fill="#0b1020" />
+          <rect x="0.5" y="0.5" width="63" height="63" rx="17.5" fill="none" stroke="rgba(255,255,255,0.16)" />
+          <path
+            d="M11 46 V18 L26 46 V18 M35 18 V46 H45"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="4.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect x="48" y="35" width="6" height="14" rx="1.6" fill="#34d399" />
+        </svg>
 
         {/* Name */}
         <div style={{

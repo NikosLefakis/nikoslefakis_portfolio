@@ -73,7 +73,7 @@ export default function Hero() {
             >
               <div className="relative">
                 <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden t-border border">
-                  <Image src="/assets/profile.png" alt="Nikos Lefakis" fill sizes="176px" className="object-cover object-top" priority />
+                  <Image src="/assets/profile.webp" alt="Nikos Lefakis" fill sizes="176px" className="object-cover object-top" priority />
                 </div>
                 <div className="absolute bottom-2 right-2 w-5 h-5 rounded-full bg-[var(--background)] border-2 border-emerald-400 flex items-center justify-center">
                   <div className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -133,7 +133,7 @@ export default function Hero() {
             <div className="relative w-full aspect-[4/5] rounded-2xl glass-panel p-2">
               <div className="relative w-full h-full rounded-xl overflow-hidden group">
                 <Image
-                  src="/assets/profile.png"
+                  src="/assets/profile.webp"
                   alt="Nikos Lefakis"
                   fill
                   sizes="(max-width: 1080px) 40vw, 440px"

@@ -45,17 +45,17 @@ function ProjectCard({ project, index, pinned = false }: { project: Project; ind
         <div className="flex items-center gap-2">
           <span className={`status-chip ${STATUS_CLASS[project.status]} mr-1`}>{t.projects.status[project.status]}</span>
           {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={`${iconLinkClass} relative z-10`}>
+            <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${project.title}`} className={`${iconLinkClass} relative z-10`}>
               <i className="fa-brands fa-github text-sm" />
             </a>
           )}
           {project.links.figma && (
-            <a href={project.links.figma} target="_blank" rel="noreferrer" aria-label="Figma" className={`${iconLinkClass} relative z-10`}>
+            <a href={project.links.figma} target="_blank" rel="noopener noreferrer" aria-label={`Figma: ${project.title}`} className={`${iconLinkClass} relative z-10`}>
               <i className="fa-brands fa-figma text-sm" />
             </a>
           )}
           {project.links.website && (
-            <a href={project.links.website} target="_blank" rel="noreferrer" aria-label="Live" className={`${iconLinkClass} relative z-10`}>
+            <a href={project.links.website} target="_blank" rel="noopener noreferrer" aria-label={`Live: ${project.title}`} className={`${iconLinkClass} relative z-10`}>
               <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
             </a>
           )}
@@ -88,9 +88,10 @@ function ProjectCard({ project, index, pinned = false }: { project: Project; ind
         <a
           href={primaryLink}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="absolute inset-0 z-[5]"
-          aria-label={`Open ${project.title}`}
+          aria-hidden="true"
+          tabIndex={-1}
         />
       )}
     </article>

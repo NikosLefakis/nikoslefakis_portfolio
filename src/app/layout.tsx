@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/react";
-import { FontAwesomeLoader } from "@/components/FontAwesomeLoader";
 import SpotLight from "@/components/SpotLight";
-import SmoothScroll from "@/components/SmoothScroll";
 
 // Display: Inter Tight at heavy weights. Body: Inter. Both cover Greek.
 const interTight = Inter_Tight({
@@ -30,6 +29,7 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Nikos Lefakis",
     description:
@@ -49,15 +49,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-      </head>
       <body className={`${inter.variable} ${interTight.variable} ${inter.className}`}>
         <Providers>{children}</Providers>
         <SpotLight />
-        <SmoothScroll />
-        <FontAwesomeLoader />
         <Analytics />
       </body>
     </html>

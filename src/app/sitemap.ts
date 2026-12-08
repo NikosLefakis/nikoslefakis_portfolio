@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 
+// One page: section anchors (#projects, ...) are not separate URLs for search engines.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -7,24 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
-    },
-    {
-      url: "https://nikoslefakis.vercel.app/#projects",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://nikoslefakis.vercel.app/#about",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: "https://nikoslefakis.vercel.app/#contact",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
     },
   ];
 }

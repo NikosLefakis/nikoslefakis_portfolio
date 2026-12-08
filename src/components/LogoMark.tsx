@@ -1,19 +1,11 @@
-"use client";
-import { useId } from "react";
-
 interface LogoMarkProps {
   className?: string;
 }
 
-/* Nikos Lefakis monogram: an N and an L that share one stem, on a deep blue
-   squircle. The foot of the L ends in a round dot, the same "node" the project
-   list uses. Gradient ids are unique per copy (useId) so several logos on one
-   page never share or lose their paint. */
+/* Nikos Lefakis monogram: N and L side by side on a dark squircle, with the foot
+   of the L ending in a green block cursor (the same green as the "open to work"
+   status dot). Keep in sync with public/icon.svg and the mark in opengraph-image.tsx. */
 export function LogoMark({ className = "" }: LogoMarkProps) {
-  const uid = useId().replace(/:/g, "");
-  const tile = `nl-tile-${uid}`;
-  const shine = `nl-shine-${uid}`;
-
   return (
     <svg
       viewBox="0 0 64 64"
@@ -22,31 +14,16 @@ export function LogoMark({ className = "" }: LogoMarkProps) {
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id={tile} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#4f7dff" />
-          <stop offset="1" stopColor="#1d3fb8" />
-        </linearGradient>
-        <linearGradient id={shine} x1="32" y1="0" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* Squircle tile with a light edge and a soft top sheen */}
-      <rect width="64" height="64" rx="17" fill={`url(#${tile})`} />
-      <rect x="0.5" y="0.5" width="63" height="63" rx="16.5" stroke="#ffffff" strokeOpacity="0.18" />
-      <rect width="64" height="34" rx="17" fill={`url(#${shine})`} />
-
-      {/* N and L sharing the right stem */}
+      <rect width="64" height="64" rx="18" fill="#0b1020" />
+      <rect x="0.5" y="0.5" width="63" height="63" rx="17.5" stroke="#ffffff" strokeOpacity="0.16" />
       <path
-        d="M18 46 V18 L33 46 V18 M33 46 H44"
+        d="M11 46 V18 L26 46 V18 M35 18 V46 H45"
         stroke="#ffffff"
         strokeWidth="4.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="48" cy="46" r="2.9" fill="#ffffff" />
+      <rect x="48" y="35" width="6" height="14" rx="1.6" fill="#34d399" />
     </svg>
   );
 }

@@ -43,7 +43,7 @@ export default function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const ids = ["home", "projects", "about", "skills"];
+    const ids = ["home", "projects", "about", "skills", "learning", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); });
