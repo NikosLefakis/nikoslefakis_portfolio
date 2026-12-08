@@ -1,35 +1,28 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { SPRING_SNAPPY } from "@/lib/motion";
 import { scrollToY } from "@/lib/scroll";
+
+const SHOW_AFTER_PX = 600;
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
-
+  // Shown only while scrolling up, so it never sits on top of text being read on the way down.
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= SHOW_AFTER_PX) setVisible(false);
+      else if (y < lastY) setVisible(true);
+      else if (y > lastY) setVisible(false);
+      lastY = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToTop = () => scrollToY(0);
-
+  if (!visible) return null;
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          initial={{ opacity: 0, transform: "translateY(8px) scale(0.9)" }}
-          animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-          exit={{ opacity: 0, transform: "translateY(8px) scale(0.9)" }}
-          transition={SPRING_SNAPPY}
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="press fixed bottom-6 right-6 z-50 w-10 h-10 rounded-xl glass-panel t-border border flex items-center justify-center text-cyan-500 hover:border-cyan-500/40 hover:text-cyan-400 transition-all duration-300 group"
-        >
-          <i className="fa-solid fa-chevron-up text-xs group-hover:-translate-y-0.5 transition-transform duration-200" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button type="button" className="totop" onClick={() => scrollToY(0)} aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
   );
 }

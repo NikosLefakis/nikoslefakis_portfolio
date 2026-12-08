@@ -1,39 +1,22 @@
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { reveal as fadeUp, SPRING_SNAPPY } from "@/lib/motion";
+import Reveal from "@/components/Reveal";
 
 const EMAIL = "lefnick@gmail.com";
-
 const CHANNELS = [
-  {
-    icon: "fa-solid fa-envelope",
-    label: "Email",
-    value: EMAIL,
-    href: `mailto:${EMAIL}`,
-    copyable: true,
-  },
-  {
-    icon: "fa-brands fa-github",
-    label: "GitHub",
-    value: "/NikosLefakis",
-    href: "https://github.com/NikosLefakis",
-  },
-  {
-    icon: "fa-brands fa-linkedin-in",
-    label: "LinkedIn",
-    value: "/in/nikoslefakis",
-    href: "https://www.linkedin.com/in/nikoslefakis/",
-  },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "GitHub", value: "/NikosLefakis", href: "https://github.com/NikosLefakis" },
+  { label: "LinkedIn", value: "/in/nikoslefakis", href: "https://www.linkedin.com/in/nikoslefakis/" },
 ];
+type Status = { type: "idle" | "loading" | "success" | "error"; message: string };
+const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
   const { t } = useLanguage();
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-  const [status, setStatus] = useState<{ type: "idle" | "loading" | "success" | "error"; message: string }>({
-    type: "idle", message: "",
-  });
+  const c = t.contact;
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState<Status>({ type: "idle", message: "" });
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -46,214 +29,85 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      setStatus({ type: "error", message: t.contact.validation });
+      setStatus({ type: "error", message: c.validation });
       setTimeout(() => setStatus({ type: "idle", message: "" }), 3000);
       return;
     }
-    setStatus({ type: "loading", message: t.contact.sending });
+    setStatus({ type: "loading", message: c.sending });
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
-          name: formData.name, email: formData.email,
-          subject: formData.subject, message: formData.message,
+          ...formData,
           from_name: "Portfolio Contact Form",
         }),
       });
       const result = await res.json();
       if (result.success) {
-        setStatus({ type: "success", message: t.contact.success });
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setStatus({ type: "success", message: c.success });
+        setFormData(EMPTY_FORM);
       } else {
-        setStatus({ type: "error", message: result.message || t.contact.error });
+        setStatus({ type: "error", message: result.message || c.error });
       }
     } catch {
-      setStatus({ type: "error", message: t.contact.networkError });
+      setStatus({ type: "error", message: c.networkError });
     }
   };
 
-  const inputClass =
-    "w-full t-input t-border border rounded-lg p-3 t-text placeholder:t-muted focus:outline-none focus:border-cyan-500 transition-all";
+  const loading = status.type === "loading";
+  const field = (id: keyof typeof EMPTY_FORM, label: string, placeholder: string, type = "text") => (
+    <div className="field">
+      <label htmlFor={`contact-${id}`}>{label}</label>
+      {id === "message" ? (
+        <textarea id={`contact-${id}`} rows={6} className="input" style={{ resize: "vertical" }} placeholder={placeholder}
+          value={formData[id]} disabled={loading} onChange={(e) => setFormData({ ...formData, [id]: e.target.value })} />
+      ) : (
+        <input id={`contact-${id}`} type={type} className="input" placeholder={placeholder} autoComplete={id === "email" ? "email" : id === "name" ? "name" : "off"}
+          value={formData[id]} disabled={loading} onChange={(e) => setFormData({ ...formData, [id]: e.target.value })} />
+      )}
+    </div>
+  );
 
   return (
-    <section id="contact" className="py-20 md:py-32 relative border-t t-border-faint">
-      <div className="max-w-[1080px] mx-auto px-4 sm:px-6">
-
-        {/* Heading */}
-        <motion.div
-          initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-          className="max-w-2xl mx-auto text-center mb-10 md:mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-            {t.contact.title}{" "}
-            {t.contact.titleAccent && <span className="accent-glow">{t.contact.titleAccent}</span>}
-          </h2>
-          <p className="t-body font-light text-lg">{t.contact.subtitle}</p>
-        </motion.div>
-
-        {/* Two-column grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-          {/* ── Left: info panel ──────────────────────────── */}
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-            className="lg:col-span-5"
-          >
-            <div className="glass-panel h-full p-8 flex flex-col gap-8 relative overflow-hidden group">
-              {/* Ambient glow */}
-              <div className="absolute top-0 right-0 w-56 h-56 bg-cyan-500/5 rounded-full blur-[70px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-              {/* Title */}
-              <div className="relative z-10">
-                <h3 className="text-2xl font-bold tracking-tight mb-2">{t.contact.infoTitle}</h3>
-                <p className="t-body text-sm font-light leading-relaxed">{t.contact.infoSubtitle}</p>
+    <section id="contact" className="frame frame--blue">
+      <div className="inner contact">
+        <Reveal>
+          <p className="label" style={{ marginBottom: "1rem" }}>{c.sectionLabel}</p>
+          <h2 className="display-xl">{c.title} <span style={{ color: "var(--acid)" }}>{c.titleAccent}</span></h2>
+          <p className="lead" style={{ margin: "1.5rem 0 2rem", maxWidth: "30rem" }}>{c.subtitle}</p>
+          <div style={{ display: "grid", gap: "0.9rem", maxWidth: "30rem" }}>
+            {CHANNELS.map((ch) => (
+              <div key={ch.label} style={{ display: "flex", gap: "0.6rem", alignItems: "stretch" }}>
+                <a className="channel" style={{ flex: 1 }} href={ch.href} target={ch.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer">
+                  <span style={{ minWidth: 0 }}><span className="k">{ch.label}</span><span className="v">{ch.value}</span></span>
+                </a>
+                {ch.label === "Email" && (
+                  <button type="button" className="btn btn--cream btn--sm" onClick={copyEmail} style={{ minHeight: 56 }}>{copied ? "✓" : "Copy"}</button>
+                )}
               </div>
-
-              {/* Channel rows */}
-              <div className="flex flex-col gap-3 relative z-10">
-                {CHANNELS.map((ch) => (
-                  <div key={ch.label} className="flex items-center gap-4 p-4 rounded-xl t-surface t-border border hover:border-cyan-500/30 transition-all duration-250 group/row">
-                    <div className="w-10 h-10 rounded-lg t-badge t-border border flex items-center justify-center text-cyan-500 shrink-0 group-hover/row:border-cyan-500/40 group-hover/row:scale-105 transition-all duration-250">
-                      <i className={`${ch.icon} text-sm`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <span className="text-xs font-medium t-muted block mb-0.5">{ch.label}</span>
-                      <a
-                        href={ch.href}
-                        target={ch.href.startsWith("mailto") ? undefined : "_blank"}
-                        rel="noopener noreferrer"
-                        className="t-text text-sm font-medium hover:text-cyan-400 transition-colors truncate block"
-                      >
-                        {ch.value}
-                      </a>
-                    </div>
-                    {ch.copyable && (
-                      <button onClick={copyEmail} className="press shrink-0 p-2 rounded-lg t-badge hover:border-cyan-500/30 t-border border transition-all">
-                        <AnimatePresence mode="wait">
-                          {copied ? (
-                            <motion.i key="check" initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.7, opacity: 0 }} transition={SPRING_SNAPPY}
-                              className="fa-solid fa-circle-check text-emerald-400 text-xs" />
-                          ) : (
-                            <motion.i key="copy" initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.7, opacity: 0 }} transition={SPRING_SNAPPY}
-                              className="fa-regular fa-copy text-xs t-muted hover:text-cyan-400 transition-colors" />
-                          )}
-                        </AnimatePresence>
-                      </button>
-                    )}
-                    {!ch.copyable && (
-                      <i className="fa-solid fa-arrow-up-right-from-square text-[10px] t-muted group-hover/row:text-cyan-400 transition-colors shrink-0" />
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {/* Divider */}
-              <div className="border-t t-border relative z-10" />
-
-              {/* Location + availability — fill remaining space */}
-              <div className="flex flex-col gap-5 flex-1 relative z-10">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg t-surface t-border border flex items-center justify-center text-cyan-500 shrink-0">
-                    <i className="fa-solid fa-location-dot text-xs" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-medium t-muted block mb-0.5">Location</span>
-                    <span className="t-text text-sm font-medium">{t.contact.location}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-xs font-medium t-muted block mb-3">{t.contact.available}</span>
-                  <div className="flex flex-wrap gap-2">
-                    {t.contact.availability.map((item: string, i: number) => (
-                      <span key={i} className="px-3 py-1.5 rounded-lg t-surface t-border border text-xs t-body hover:border-cyan-500/40 hover:text-cyan-400 transition-all duration-200 cursor-default">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Response time badge pinned to bottom */}
-                <div className="mt-auto pt-2 flex items-center gap-2.5 p-3 rounded-xl t-surface t-border border">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                  <span className="text-xs t-body">{t.contact.responseTime}</span>
-                </div>
-              </div>
+            ))}
+          </div>
+          <p className="label" style={{ marginTop: "1.75rem" }}>{c.location} · {c.responseTime}</p>
+          <div className="project__meta">
+            {c.availability.map((item: string) => <span key={item} className="chip">{item}</span>)}
+          </div>
+        </Reveal>
+        <Reveal>
+          <form className="form-card" onSubmit={handleSubmit} noValidate style={{ display: "grid", gap: "1rem" }}>
+            <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+              {field("name", c.nameLabel, c.namePlaceholder)}
+              {field("email", c.emailLabel, c.emailPlaceholder, "email")}
             </div>
-          </motion.div>
-
-          {/* ── Right: Form ───────────────────────────────── */}
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-            className="lg:col-span-7"
-          >
-            <div className="glass-panel h-full p-8 md:p-10 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-              <form className="flex flex-col gap-5 h-full relative z-10" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="contact-name" className="text-xs font-medium t-muted">{t.contact.nameLabel}</label>
-                    <input id="contact-name" type="text" placeholder={t.contact.namePlaceholder}
-                      value={formData.name} className={inputClass}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      disabled={status.type === "loading"} />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="contact-email" className="text-xs font-medium t-muted">{t.contact.emailLabel}</label>
-                    <input id="contact-email" type="email" placeholder={t.contact.emailPlaceholder}
-                      value={formData.email} className={inputClass}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      disabled={status.type === "loading"} />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="contact-subject" className="text-xs font-medium t-muted">{t.contact.subjectLabel}</label>
-                  <input id="contact-subject" type="text" placeholder={t.contact.subjectPlaceholder}
-                    value={formData.subject} className={inputClass}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    disabled={status.type === "loading"} />
-                </div>
-
-                <div className="flex flex-col gap-2 flex-1">
-                  <label htmlFor="contact-message" className="text-xs font-medium t-muted">{t.contact.messageLabel}</label>
-                  <textarea id="contact-message" rows={8} placeholder={t.contact.messagePlaceholder}
-                    value={formData.message} className={`${inputClass} resize-none flex-1`}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    disabled={status.type === "loading"} />
-                </div>
-
-                <AnimatePresence mode="wait">
-                  {status.type !== "idle" && (
-                    <motion.div initial={{ opacity: 0, transform: "translateY(-8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} exit={{ opacity: 0, transform: "translateY(-8px)" }} transition={SPRING_SNAPPY}
-                      className={`p-3 rounded-lg text-sm font-medium ${
-                        status.type === "success" ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-500"
-                        : status.type === "error" ? "bg-rose-500/10 border border-rose-500/20 text-rose-500"
-                        : "t-badge t-border border t-body"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        {status.type === "loading" && <i className="fa-solid fa-spinner animate-spin" />}
-                        {status.type === "success" && <i className="fa-solid fa-circle-check" />}
-                        {status.type === "error" && <i className="fa-solid fa-circle-exclamation" />}
-                        <span>{status.message}</span>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <button type="submit" disabled={status.type === "loading"}
-                  className="btn-primary w-full py-4"
-                >
-                  {status.type === "loading" ? t.contact.sending : t.contact.send}
-                </button>
-              </form>
-            </div>
-          </motion.div>
-
-        </div>
+            {field("subject", c.subjectLabel, c.subjectPlaceholder)}
+            {field("message", c.messageLabel, c.messagePlaceholder)}
+            {status.type !== "idle" && (
+              <p role="status" className={`notice ${status.type === "success" ? "notice--ok" : status.type === "error" ? "notice--err" : ""}`}>{status.message}</p>
+            )}
+            <button type="submit" className="btn btn--ink" disabled={loading}>{loading ? c.sending : c.send}</button>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,28 +2,16 @@ interface LogoMarkProps {
   className?: string;
 }
 
-/* Nikos Lefakis monogram: N and L side by side on a dark squircle, with the foot
-   of the L ending in a green block cursor (the same green as the "open to work"
-   status dot). Keep in sync with public/icon.svg and the mark in opengraph-image.tsx. */
+/* Nikos Lefakis monogram in the site's poster style: cream N and L on a cobalt tile with a
+   3.5px ink border and a hard offset shadow; the foot of the L ends in an acid-green block
+   cursor. Keep in sync with public/icon.svg (designed in Figma, option A). */
 export function LogoMark({ className = "" }: LogoMarkProps) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="64" height="64" rx="18" fill="#0b1020" />
-      <rect x="0.5" y="0.5" width="63" height="63" rx="17.5" stroke="#ffffff" strokeOpacity="0.16" />
-      <path
-        d="M11 46 V18 L26 46 V18 M35 18 V46 H45"
-        stroke="#ffffff"
-        strokeWidth="4.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect x="48" y="35" width="6" height="14" rx="1.6" fill="#34d399" />
+    <svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <rect x="6" y="6" width="60" height="60" rx="16" fill="#0b0b0d" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#2338ff" stroke="#0b0b0d" strokeWidth="3.5" />
+      <path d="M11 46V18L26 46V18M35 18V46H45" stroke="#f3efe4" strokeWidth="5.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="48" y="33" width="7" height="15" rx="1.5" fill="#c8ff3d" stroke="#0b0b0d" strokeWidth="2.2" />
     </svg>
   );
 }

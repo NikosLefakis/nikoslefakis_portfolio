@@ -1,15 +1,22 @@
-import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/react";
-import SpotLight from "@/components/SpotLight";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS } from "@/lib/site";
 
-// Display: Inter Tight at heavy weights. Body: Inter. Both cover Greek.
+// Display: Bricolage Grotesque (Latin only). Greek glyphs fall through to Inter Tight, which
+// is loaded at the same heavy weights, so Greek headlines keep their weight and width.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["600", "800"],
+  variable: "--font-bricolage",
+});
+
 const interTight = Inter_Tight({
   subsets: ["latin", "greek"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "800"],
   variable: "--font-inter-tight",
 });
 
@@ -18,40 +25,49 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#2338ff",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nikoslefakis.vercel.app"),
-  title: "Nikos Lefakis",
-  description:
-    "Full Stack Developer specializing in Next.js, TypeScript, and AI-powered applications. Building modern web products from concept to deployment.",
-  keywords: ["Nikos Lefakis", "Full Stack Developer", "Next.js", "TypeScript", "React", "Node.js", "LangChain", "RAG", "AI", "Portfolio"],
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
   alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
   openGraph: {
-    title: "Nikos Lefakis",
-    description:
-      "Full Stack Developer specializing in Next.js, TypeScript, and AI-powered applications. Building modern web products from concept to deployment.",
-    url: "https://nikoslefakis.vercel.app/",
-    siteName: "Nikos Lefakis",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_US",
-    type: "website",
+    alternateLocale: ["el_GR"],
+    type: "profile",
+    firstName: "Nikos",
+    lastName: "Lefakis",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nikos Lefakis",
-    description: "Full Stack Developer specializing in Next.js, TypeScript, and AI-powered applications.",
-  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${interTight.variable} ${inter.className}`}>
+      <body className={`${inter.variable} ${interTight.variable} ${bricolage.variable} ${inter.className}`}>
+        <JsonLd />
         <Providers>{children}</Providers>
-        <SpotLight />
         <Analytics />
       </body>
     </html>
