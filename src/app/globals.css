@@ -313,8 +313,8 @@ img { display: block; }
   .project--flip .project__body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .project--flip .shot { order: -1; }
 }
-/* Cards pin and stack only where there is room for it. Everywhere else they scroll normally. */
-@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+/* Cards pin and stack on every screen size; Projects.tsx sets each card's `top` so tall cards stay readable. */
+@media (prefers-reduced-motion: no-preference) {
   .project { position: sticky; top: 100px; will-change: transform; }
 }
 

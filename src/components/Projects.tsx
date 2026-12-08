@@ -6,7 +6,11 @@ import { projectsData, type Project } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 
 const FRAME_BY_INDEX = ["frame--ink", "frame--acid", "frame--cream"];
-const STACK_QUERY = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+const STACK_QUERY = "(prefers-reduced-motion: no-preference)";
+const STACK_TOP_DESKTOP = 100;
+const STACK_TOP_MOBILE = 80;
+const STACK_BOTTOM_GAP = 16;
+const DESKTOP_MIN_WIDTH = 1024;
 
 function useStackingCards(containerRef: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
@@ -16,11 +20,16 @@ function useStackingCards(containerRef: React.RefObject<HTMLDivElement | null>) 
     const cards = Array.from(container.querySelectorAll<HTMLElement>("[data-card]"));
     let raf = 0;
 
-    const reset = () => cards.forEach((c) => { c.style.transform = ""; c.style.filter = ""; });
+    const reset = () => cards.forEach((c) => { c.style.transform = ""; c.style.filter = ""; c.style.top = ""; });
     const update = () => {
       raf = 0;
       if (!media.matches) return reset();
+      const wanted = window.innerWidth >= DESKTOP_MIN_WIDTH ? STACK_TOP_DESKTOP : STACK_TOP_MOBILE;
       cards.forEach((card, i) => {
+        // A card taller than the screen (common on phones) must stay fully readable: it pins when its
+        // bottom edge reaches the bottom of the screen instead of its top edge reaching the header.
+        const top = `${Math.min(wanted, window.innerHeight - card.offsetHeight - STACK_BOTTOM_GAP)}px`;
+        if (card.style.top !== top) card.style.top = top;
         const next = cards[i + 1];
         if (!next) return;
         const progress = Math.min(Math.max((window.innerHeight - next.getBoundingClientRect().top) / window.innerHeight, 0), 1);
