@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Reveal from "@/components/Reveal";
 
@@ -10,6 +10,7 @@ const CHANNELS = [
   { label: "LinkedIn", value: "/in/nikoslefakis", href: "https://www.linkedin.com/in/nikoslefakis/" },
 ];
 type Status = { type: "idle" | "loading" | "success" | "error"; message: string };
+const STATUS_VISIBLE_MS = 5000;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
@@ -18,6 +19,16 @@ export default function Contact() {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [status, setStatus] = useState<Status>({ type: "idle", message: "" });
   const [copied, setCopied] = useState(false);
+  const clearTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(clearTimer.current), []);
+
+  // Success and error messages disappear on their own so the form returns to a clean state.
+  const showStatus = (type: Status["type"], message: string, hideAfterMs?: number) => {
+    clearTimeout(clearTimer.current);
+    setStatus({ type, message });
+    if (hideAfterMs) clearTimer.current = setTimeout(() => setStatus({ type: "idle", message: "" }), hideAfterMs);
+  };
 
   const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL).then(() => {
@@ -29,11 +40,10 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      setStatus({ type: "error", message: c.validation });
-      setTimeout(() => setStatus({ type: "idle", message: "" }), 3000);
+      showStatus("error", c.validation, 3000);
       return;
     }
-    setStatus({ type: "loading", message: c.sending });
+    showStatus("loading", c.sending);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -46,13 +56,13 @@ export default function Contact() {
       });
       const result = await res.json();
       if (result.success) {
-        setStatus({ type: "success", message: c.success });
+        showStatus("success", c.success, STATUS_VISIBLE_MS);
         setFormData(EMPTY_FORM);
       } else {
-        setStatus({ type: "error", message: result.message || c.error });
+        showStatus("error", result.message || c.error, STATUS_VISIBLE_MS);
       }
     } catch {
-      setStatus({ type: "error", message: c.networkError });
+      showStatus("error", c.networkError, STATUS_VISIBLE_MS);
     }
   };
 

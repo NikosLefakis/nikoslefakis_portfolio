@@ -7,10 +7,12 @@ import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import ScrollRestore from "@/components/ScrollRestore";
 
 export default function Home() {
   return (
     <main>
+      <ScrollRestore />
       <Header />
       <Hero />
       <Facts />
