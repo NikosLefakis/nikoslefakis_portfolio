@@ -219,7 +219,7 @@ img { display: block; }
 /* ─── Hero ───────────────────────────────────────────────── */
 .hero { padding-top: clamp(112px, 16vw, 150px); }
 .hero__title {
-  font-size: clamp(3rem, 13.2vw, 10.5rem);
+  font-size: clamp(2.75rem, 11vw, 8.5rem);
   letter-spacing: -0.045em;
   line-height: 0.92;
 }
@@ -372,6 +372,10 @@ img { display: block; }
 /* ─── Footer / back to top ───────────────────────────────── */
 .footer { color: var(--cream); padding: 40px clamp(8px, 2vw, 24px) 24px; }
 .footer a { text-decoration: none; }
+.footer .btn { box-shadow: 4px 4px 0 var(--acid); }
+.footer .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.footer .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--acid); }
+@media (hover: hover) and (pointer: fine) { .footer .btn:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--acid); } }
 @media (hover: hover) and (pointer: fine) { .footer a:hover { color: var(--acid); } }
 .totop {
   position: fixed; right: 18px; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 40;

@@ -12,6 +12,8 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["600", "800"],
   variable: "--font-bricolage",
+  // The generated Arial fallback has Greek glyphs and would be used before Inter Tight does.
+  adjustFontFallback: false,
 });
 
 const interTight = Inter_Tight({
@@ -64,8 +66,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${interTight.variable} ${bricolage.variable} ${inter.className}`}>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <body className={inter.className}>
         <JsonLd />
         <Providers>{children}</Providers>
         <Analytics />
