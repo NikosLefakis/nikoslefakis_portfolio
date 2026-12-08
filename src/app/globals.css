@@ -357,6 +357,17 @@ img { display: block; }
 .form-card { background: var(--cream); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink); padding: clamp(18px, 3.5vw, 32px); }
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
 .field label { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.field__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.dictate {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; font: inherit; font-size: 0.8125rem; font-weight: 700;
+  color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+  transition: background 150ms var(--ease-out);
+}
+.dictate--on { background: var(--acid); }
+.dictate--on svg { animation: dictate-pulse 1.1s ease-in-out infinite; }
+@keyframes dictate-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .dictate--on svg { animation: none; } }
+.dictate:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .input {
   width: 100%; padding: 0.8rem 0.9rem; font: inherit; font-size: 1rem; color: var(--ink);
   background: #fff; border: var(--bw) solid var(--ink); border-radius: 14px; outline: none;

@@ -97,6 +97,9 @@ export const translations = {
       networkError: "Network error. Please check your connection and try again.",
       validation: "Please fill in all fields.",
       invalidEmail: "Please enter a valid email address.",
+      dictate: "Dictate",
+      dictateStop: "Stop",
+      dictateDenied: "Microphone access was blocked. Allow it in the browser to dictate.",
     },
     footer: {
       description: "Engineering full-stack solutions with clean architecture and modern integrations.",
@@ -208,6 +211,9 @@ export const translations = {
       networkError: "Σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
       validation: "Παρακαλώ συμπληρώστε όλα τα πεδία.",
       invalidEmail: "Παρακαλώ εισάγετε έγκυρη διεύθυνση email.",
+      dictate: "Υπαγόρευση",
+      dictateStop: "Στοπ",
+      dictateDenied: "Η πρόσβαση στο μικρόφωνο μπλοκαρίστηκε. Επέτρεψέ την στον browser για υπαγόρευση.",
     },
     footer: {
       description: "Σχεδιάζω full-stack λύσεις με καθαρή αρχιτεκτονική και σύγχρονες ενσωματώσεις.",

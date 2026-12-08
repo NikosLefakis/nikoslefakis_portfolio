@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Reveal from "@/components/Reveal";
+import { useDictation } from "@/lib/useDictation";
 
 const EMAIL = "lefnick@gmail.com";
 const CHANNELS = [
@@ -16,7 +17,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const c = t.contact;
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [status, setStatus] = useState<Status>({ type: "idle", message: "" });
@@ -32,6 +33,12 @@ export default function Contact() {
     setStatus({ type, message });
     if (hideAfterMs) clearTimer.current = setTimeout(() => setStatus({ type: "idle", message: "" }), hideAfterMs);
   };
+
+  const dictation = useDictation({
+    language,
+    onText: (text) => setFormData((f) => ({ ...f, message: f.message ? `${f.message.trimEnd()} ${text}` : text })),
+    onDenied: () => showStatus("error", c.dictateDenied, STATUS_VISIBLE_MS),
+  });
 
   const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL).then(() => {
@@ -79,13 +86,27 @@ export default function Contact() {
   const loading = status.type === "loading";
   const field = (id: keyof typeof EMPTY_FORM, label: string, placeholder: string, type = "text") => (
     <div className="field">
-      <label htmlFor={`contact-${id}`}>{label}</label>
+      {id === "message" ? (
+        <div className="field__head">
+          <label htmlFor={`contact-${id}`}>{label}</label>
+          {dictation.supported && (
+            <button type="button" className={`dictate${dictation.listening ? " dictate--on" : ""}`} onClick={dictation.toggle} disabled={loading} aria-pressed={dictation.listening}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              {dictation.listening ? c.dictateStop : c.dictate}
+            </button>
+          )}
+        </div>
+      ) : (
+        <label htmlFor={`contact-${id}`}>{label}</label>
+      )}
       {id === "message" ? (
         <textarea id={`contact-${id}`} rows={6} className="input" style={{ resize: "vertical" }} placeholder={placeholder}
           value={formData[id]} disabled={loading} onChange={(e) => setFormData({ ...formData, [id]: e.target.value })} />
       ) : (
         <input id={`contact-${id}`} type={type} className="input" aria-invalid={id === "email" && emailInvalid ? true : undefined} placeholder={placeholder} autoComplete={id === "email" ? "email" : id === "name" ? "name" : "off"}
-          value={formData[id]} disabled={loading} onChange={(e) => { if (id === "email") setEmailInvalid(false); setFormData({ ...formData, [id]: e.target.value }); }} />
+          value={formData[id]} disabled={loading}
+          onBlur={(e) => { if (id === "email") setEmailInvalid(e.target.value.trim() !== "" && !EMAIL_PATTERN.test(e.target.value.trim())); }}
+          onChange={(e) => { if (id === "email" && emailInvalid) setEmailInvalid(!EMAIL_PATTERN.test(e.target.value.trim())); setFormData({ ...formData, [id]: e.target.value }); }} />
       )}
     </div>
   );
