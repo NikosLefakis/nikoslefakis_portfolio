@@ -11,6 +11,8 @@ const CHANNELS = [
 ];
 type Status = { type: "idle" | "loading" | "success" | "error"; message: string };
 const STATUS_VISIBLE_MS = 5000;
+// Deliberately simple: something@domain.tld, no spaces. The mail provider does the strict check.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
@@ -19,6 +21,7 @@ export default function Contact() {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [status, setStatus] = useState<Status>({ type: "idle", message: "" });
   const [copied, setCopied] = useState(false);
+  const [emailInvalid, setEmailInvalid] = useState(false);
   const clearTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(clearTimer.current), []);
@@ -43,6 +46,12 @@ export default function Contact() {
       showStatus("error", c.validation, 3000);
       return;
     }
+    if (!EMAIL_PATTERN.test(formData.email.trim())) {
+      setEmailInvalid(true);
+      showStatus("error", c.invalidEmail, 4000);
+      document.getElementById("contact-email")?.focus();
+      return;
+    }
     showStatus("loading", c.sending);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -51,6 +60,7 @@ export default function Contact() {
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
           ...formData,
+          email: formData.email.trim(),
           from_name: "Portfolio Contact Form",
         }),
       });
@@ -74,8 +84,8 @@ export default function Contact() {
         <textarea id={`contact-${id}`} rows={6} className="input" style={{ resize: "vertical" }} placeholder={placeholder}
           value={formData[id]} disabled={loading} onChange={(e) => setFormData({ ...formData, [id]: e.target.value })} />
       ) : (
-        <input id={`contact-${id}`} type={type} className="input" placeholder={placeholder} autoComplete={id === "email" ? "email" : id === "name" ? "name" : "off"}
-          value={formData[id]} disabled={loading} onChange={(e) => setFormData({ ...formData, [id]: e.target.value })} />
+        <input id={`contact-${id}`} type={type} className="input" aria-invalid={id === "email" && emailInvalid ? true : undefined} placeholder={placeholder} autoComplete={id === "email" ? "email" : id === "name" ? "name" : "off"}
+          value={formData[id]} disabled={loading} onChange={(e) => { if (id === "email") setEmailInvalid(false); setFormData({ ...formData, [id]: e.target.value }); }} />
       )}
     </div>
   );

@@ -364,6 +364,7 @@ img { display: block; }
 }
 .input::placeholder { color: #6b675c; }
 .input:focus { box-shadow: 4px 4px 0 var(--blue); }
+.input[aria-invalid="true"] { background: #ffe3de; box-shadow: 4px 4px 0 #d6291a; }
 .notice { padding: 0.75rem 1rem; border: var(--bw) solid var(--ink); border-radius: 14px; font-weight: 600; font-size: 0.9375rem; }
 .notice--ok { background: var(--acid); }
 .notice--err { background: #ffd2cc; }

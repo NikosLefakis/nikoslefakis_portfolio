@@ -96,6 +96,7 @@ export const translations = {
       error: "Something went wrong. Please try again.",
       networkError: "Network error. Please check your connection and try again.",
       validation: "Please fill in all fields.",
+      invalidEmail: "Please enter a valid email address.",
     },
     footer: {
       description: "Engineering full-stack solutions with clean architecture and modern integrations.",
@@ -206,6 +207,7 @@ export const translations = {
       error: "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξανά.",
       networkError: "Σφάλμα δικτύου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
       validation: "Παρακαλώ συμπληρώστε όλα τα πεδία.",
+      invalidEmail: "Παρακαλώ εισάγετε έγκυρη διεύθυνση email.",
     },
     footer: {
       description: "Σχεδιάζω full-stack λύσεις με καθαρή αρχιτεκτονική και σύγχρονες ενσωματώσεις.",
