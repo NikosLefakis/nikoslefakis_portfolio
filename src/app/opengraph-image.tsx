@@ -4,10 +4,10 @@ export const alt = "Nikos Lefakis - Full Stack Developer & AI Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BLUE = "#2338ff";
-const CREAM = "#f3efe4";
-const INK = "#0b0b0d";
-const ACID = "#c8ff3d";
+const BLUE = "#16205b";
+const CREAM = "#f4efe6";
+const INK = "#0a0b12";
+const ACID = "#ff6b57";
 
 export default function Image() {
   return new ImageResponse(

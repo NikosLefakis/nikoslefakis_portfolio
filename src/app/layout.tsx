@@ -28,7 +28,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#2338ff",
+  themeColor: "#16205b",
   width: "device-width",
   initialScale: 1,
 };

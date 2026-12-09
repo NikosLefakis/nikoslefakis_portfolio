@@ -4,10 +4,10 @@
    Poster look: flat cobalt, cream, acid green and ink. Thick ink borders and hard
    offset shadows, no gradients, no glow. The page is a stack of rounded frames. */
 :root {
-  --blue: #2338ff;
-  --cream: #f3efe4;
-  --ink: #0b0b0d;
-  --acid: #c8ff3d;
+  --blue: #16205b;
+  --cream: #f4efe6;
+  --ink: #0a0b12;
+  --acid: #ff6b57;
   --ok: #1a8f5a;
 
   --bw: 3px;
@@ -261,13 +261,12 @@ img { display: block; }
 }
 
 /* ─── Ticker ─────────────────────────────────────────────── */
-.ticker { overflow: hidden; background: var(--ink); color: var(--acid); border-top: var(--bw) solid var(--ink); padding: 0.85rem 0; }
-.ticker__track { display: flex; width: max-content; animation: marquee 40s linear infinite; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -0.02em; white-space: nowrap; }
+.ticker { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; background: var(--ink); color: var(--acid); border-top: var(--bw) solid var(--ink); padding: 0.85rem 0; }
+.ticker__track { display: flex; width: max-content; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -0.02em; white-space: nowrap; }
 .ticker__item { display: inline-flex; align-items: center; gap: 0.55em; padding: 0 1.6rem; }
 .ticker__item svg { width: 0.95em; height: 0.95em; flex: none; }
 .ticker__item:nth-child(even) { color: var(--cream); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (hover: hover) { .ticker:hover .ticker__track { animation-play-state: paused; } }
+.ticker::-webkit-scrollbar { display: none; }
 
 /* ─── Facts ──────────────────────────────────────────────── */
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -367,7 +366,7 @@ img { display: block; }
 .input[aria-invalid="true"] { background: #ffe3de; box-shadow: 4px 4px 0 #d6291a; }
 .field__error { margin: 0.1rem 0 0; font-size: 0.875rem; font-weight: 700; color: #b3200f; }
 .notice { padding: 0.75rem 1rem; border: var(--bw) solid var(--ink); border-radius: 14px; font-weight: 600; font-size: 0.9375rem; }
-.notice--ok { background: var(--acid); }
+.notice--ok { background: #c9f0d8; }
 .notice--err { background: #ffd2cc; }
 
 /* ─── Footer / back to top ───────────────────────────────── */
@@ -397,6 +396,5 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__line > span, .fade-in, .photo, .photo img { animation: none; transform: none; opacity: 1; clip-path: none; }
-  .ticker__track { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
