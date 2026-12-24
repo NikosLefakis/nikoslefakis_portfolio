@@ -116,8 +116,8 @@ export default function Projects() {
   const { t } = useLanguage();
   const stackRef = useRef<HTMLDivElement>(null);
   useStackingCards(stackRef);
-  const featured = projectsData.filter((p) => p.status === "live");
-  const archive = projectsData.filter((p) => p.status !== "live");
+  const featured = projectsData.filter((p) => p.featured);
+  const archive = projectsData.filter((p) => !p.featured);
 
   return (
     <section id="projects">

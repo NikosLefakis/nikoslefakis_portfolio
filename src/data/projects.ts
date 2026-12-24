@@ -7,6 +7,8 @@ export interface Project {
   /** Screenshot shown for live projects. Archive entries have none. */
   image?: string;
   status: ProjectStatus;
+  /** Gets a large card with a screenshot. Everything else goes to the compact list, whatever its status. */
+  featured?: boolean;
   links: {
     github?: string;
     figma?: string;
@@ -22,6 +24,7 @@ export const projectsData: Project[] = [
     tags: ["Next.js 16", "TypeScript", "Supabase", "pgvector", "Groq API", "Gemini Embeddings", "Tailwind CSS v4", "Vitest", "GitHub Actions"],
     image: "/assets/docveo.webp",
     status: "live",
+    featured: true,
     links: { website: "https://docveoai.vercel.app" },
   },
   {
@@ -30,12 +33,30 @@ export const projectsData: Project[] = [
     tags: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Clerk", "Stripe", "Gemini API", "Tailwind CSS v4"],
     image: "/assets/formarep.webp",
     status: "live",
+    featured: true,
     links: { website: "https://formarep.site" },
   },
   {
+    title: "MasterlyGR",
+    description: "Web app for finding free and low-cost master's programmes and scholarships, with a focus on computer science. A crawler collects programmes from official sources. Guests can browse them and their deadlines, and a free account adds favourites, application tracking, calendar reminders and an eligibility check against your profile.",
+    tags: ["Next.js 16", "TypeScript", "PostgreSQL", "Drizzle", "Better Auth", "PWA", "Tailwind CSS v4", "Vitest"],
+    status: "live",
+    links: { website: "https://masterly-gr.vercel.app" },
+  },
+  {
+    title: "pseudocode.gr",
+    description: "Free online IDE and interpreter for GLOSSA, the Greek pseudocode of the Panhellenic exams, with practice exercises. The lexer, parser and interpreter are custom-built in Python.",
+    tags: ["React", "TypeScript", "Monaco Editor", "Python", "FastAPI", "Tailwind CSS"],
+    status: "live",
+    links: {
+      github: "https://github.com/NikosLefakis/pseudocode-gr",
+      website: "https://pseudocode-gr.vercel.app",
+    },
+  },
+  {
     title: "E-Library Web Platform",
-    description: "Full-stack digital library with role-based access control for admins, librarians, students, and visitors. Built with Java Servlets and REST APIs on the backend, AJAX on the frontend, and integrated map visualisation APIs.",
-    tags: ["HTML", "JavaScript", "AJAX", "Java Servlets", "REST APIs", "JSP", "Map APIs"],
+    description: "Digital library with role-based access for students, librarians, administrators and guests. Readers search a shared catalogue, request and review books, and librarians manage loans. Node.js and Express REST API with SQLite, plus a JavaScript frontend in Greek and English with OpenStreetMap links to libraries.",
+    tags: ["JavaScript", "HTML", "CSS", "Node.js", "Express", "REST API", "Sequelize", "SQLite", "OpenStreetMap"],
     status: "source",
     links: { github: "https://github.com/NikosLefakis/e-library" },
   },
@@ -66,6 +87,7 @@ export const projectsData: Project[] = [
     tags: ["Frontend", "HTML", "CSS"],
     image: "/assets/igem.webp",
     status: "live",
+    featured: true,
     links: { website: "https://2023.igem.wiki/unicrete/" },
   },
 ];
