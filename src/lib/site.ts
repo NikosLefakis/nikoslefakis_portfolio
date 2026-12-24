@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION =
   "Full Stack Developer from Heraklion, Greece. I build and ship web products end to end with Next.js, TypeScript, Node.js and PostgreSQL, including AI apps that cite their sources.";
 export const SITE_KEYWORDS = [
   "Nikos Lefakis",
-  "Νίκος Λευκάκης",
+  "Νίκος Λεφάκης",
   "Full Stack Developer",
   "AI Engineer",
   "Full Stack Developer Greece",

@@ -13,7 +13,7 @@ function buildGraph() {
         "@type": "Person",
         "@id": PERSON_ID,
         name: SITE_NAME,
-        alternateName: "Νίκος Λευκάκης",
+        alternateName: "Νίκος Λεφάκης",
         url: SITE_URL,
         image: `${SITE_URL}/assets/profile.webp`,
         jobTitle: JOB_TITLE,
